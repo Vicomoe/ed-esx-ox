@@ -157,6 +157,18 @@ tasks:
   - action: download_github
     src: https://github.com/esx-framework/ESX-Legacy-Addons
     ref: main
+    subpath: "[esx_addons]/esx_license"
+    dest: ./resources/[esx]/esx_license
+
+  - action: download_github
+    src: https://github.com/esx-framework/ESX-Legacy-Addons
+    ref: main
+    subpath: "[esx_addons]/esx_vehicleshop"
+    dest: ./resources/[esx]/esx_vehicleshop
+
+  - action: download_github
+    src: https://github.com/esx-framework/ESX-Legacy-Addons
+    ref: main
     subpath: "[esx_addons]/esx_ambulancejob"
     dest: ./resources/[esx]/esx_ambulancejob
 
@@ -188,14 +200,6 @@ tasks:
     mode: literal
     file: ./resources/[esx]/esx_ambulancejob/fxmanifest.lua
     search: "'esx_death',"
-    replace: ""
-
-  - action: replace_string
-    mode: literal
-    file:
-      - ./resources/[esx]/esx_ambulancejob/fxmanifest.lua
-      - ./resources/[esx]/esx_policejob/fxmanifest.lua
-    search: "'esx_vehicleshop',"
     replace: ""
 
   - action: replace_string
@@ -232,6 +236,12 @@ tasks:
 
   - action: query_database
     file: ./resources/[esx]/esx_status/esx_status.sql
+
+  - action: query_database
+    file: ./resources/[esx]/esx_license/esx_license.sql
+
+  - action: query_database
+    file: ./resources/[esx]/esx_vehicleshop/esx_vehicleshop.sql
 
   - action: query_database
     file: ./resources/[esx]/esx_ambulancejob/esx_ambulancejob.sql
