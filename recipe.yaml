@@ -20,12 +20,18 @@ tasks:
     subpath: resources
     dest: ./resources
 
-  # Eliminar el chat antiguo y basic-gamemode (conflicto con ESX)
+  # Eliminar chat antiguo, basic-gamemode y managers que chocan con ESX
   - action: remove_path
     path: ./resources/[gameplay]/chat
 
   - action: remove_path
     path: ./resources/[gamemodes]/basic-gamemode
+
+  - action: remove_path
+    path: ./resources/[managers]/mapmanager
+
+  - action: remove_path
+    path: ./resources/[managers]/spawnmanager
 
   # ---------------------------------------------------------------------------
   # 3. Suite Overextended (releases compilados listos para Windows y Linux)
