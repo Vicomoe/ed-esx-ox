@@ -161,10 +161,9 @@ tasks:
     dest: ./resources/[esx]/esx_license
 
   - action: download_github
-    src: https://github.com/esx-framework/ESX-Legacy-Addons
+    src: https://github.com/mikigoalie/lsrp_vehicleshop
     ref: main
-    subpath: "[esx_addons]/esx_vehicleshop"
-    dest: ./resources/[esx]/esx_vehicleshop
+    dest: ./resources/[esx]/lsrp_vehicleshop
 
   - action: download_github
     src: https://github.com/esx-framework/ESX-Legacy-Addons
@@ -240,8 +239,12 @@ tasks:
   - action: query_database
     file: ./resources/[esx]/esx_license/esx_license.sql
 
+  - action: download_file
+    url: https://raw.githubusercontent.com/Vicomoe/ed-esx-ox/main/sql/ed_owned_vehicles.sql
+    path: ./tmp/ed_owned_vehicles.sql
+
   - action: query_database
-    file: ./resources/[esx]/esx_vehicleshop/esx_vehicleshop.sql
+    file: ./tmp/ed_owned_vehicles.sql
 
   - action: query_database
     file: ./resources/[esx]/esx_ambulancejob/esx_ambulancejob.sql
@@ -271,9 +274,20 @@ tasks:
     file: ./tmp/ed_jobs_es.sql
 
   # ---------------------------------------------------------------------------
-  # 9. Descargar server.cfg desde tu repositorio público en GitHub
-  #    IMPORTANTE: reemplaza Vicomoe por tu usuario real de GitHub
+  # 9. Descargar archivos de configuración desde GitHub
   # ---------------------------------------------------------------------------
+  - action: download_file
+    url: https://raw.githubusercontent.com/Vicomoe/ed-esx-ox/main/seguridad.cfg
+    path: ./seguridad.cfg
+
+  - action: replace_string
+    mode: all_vars
+    file: ./seguridad.cfg
+
+  - action: download_file
+    url: https://raw.githubusercontent.com/Vicomoe/ed-esx-ox/main/ox.cfg
+    path: ./ox.cfg
+
   - action: download_file
     url: https://raw.githubusercontent.com/Vicomoe/ed-esx-ox/main/server.cfg
     path: ./server.cfg
