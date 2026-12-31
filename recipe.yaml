@@ -58,6 +58,13 @@ tasks:
     src: ./tmp/ox_inventory.zip
     dest: ./resources/[ox]
 
+  - action: download_file
+    url: https://github.com/overextended/ox_doorlock/releases/latest/download/ox_doorlock.zip
+    path: ./tmp/ox_doorlock.zip
+  - action: unzip
+    src: ./tmp/ox_doorlock.zip
+    dest: ./resources/[ox]
+
   # ---------------------------------------------------------------------------
   # 4. Apariencia, voz y clima
   # ---------------------------------------------------------------------------
