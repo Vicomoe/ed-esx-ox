@@ -81,6 +81,12 @@ tasks:
   - action: download_github
     src: https://github.com/esx-framework/esx_core
     ref: main
+    subpath: "[core]/esx_lib"
+    dest: ./resources/[core]/esx_lib
+
+  - action: download_github
+    src: https://github.com/esx-framework/esx_core
+    ref: main
     subpath: "[core]/es_extended"
     dest: ./resources/[core]/es_extended
 
@@ -152,48 +158,51 @@ tasks:
     dest: ./resources/[esx]/esx_policejob
 
   # ---------------------------------------------------------------------------
-  # 7. Limpiar dependencias de esx_skin / skinchanger en fxmanifest.lua
-  #    (al usar illenium-appearance en su lugar)
+  # 7. Limpiar dependencias de esx_skin / skinchanger / esx_context y
+  #    dependencias opcionales no instaladas en fxmanifest.lua
   # ---------------------------------------------------------------------------
   - action: replace_string
     mode: literal
+    file: ./resources/[core]/esx_multicharacter/fxmanifest.lua
+    search: "dependencies { 'es_extended', 'esx_context', 'esx_identity', 'esx_skin' }"
+    replace: "dependencies { 'es_extended', 'esx_identity' }"
+
+  - action: replace_string
+    mode: literal
     file:
-      - ./resources/[core]/esx_multicharacter/fxmanifest.lua
       - ./resources/[esx]/esx_ambulancejob/fxmanifest.lua
       - ./resources/[esx]/esx_policejob/fxmanifest.lua
     search: "'esx_skin',"
-    replace: "-- 'esx_skin', (sustituido por illenium-appearance)"
+    replace: ""
+
+  - action: replace_string
+    mode: literal
+    file: ./resources/[esx]/esx_ambulancejob/fxmanifest.lua
+    search: "'esx_death',"
+    replace: ""
 
   - action: replace_string
     mode: literal
     file:
-      - ./resources/[core]/esx_multicharacter/fxmanifest.lua
       - ./resources/[esx]/esx_ambulancejob/fxmanifest.lua
       - ./resources/[esx]/esx_policejob/fxmanifest.lua
-    search: "'esx_skin'"
-    replace: "-- 'esx_skin' (sustituido por illenium-appearance)"
+    search: "'esx_vehicleshop',"
+    replace: ""
 
   - action: replace_string
     mode: literal
-    file:
-      - ./resources/[core]/esx_multicharacter/fxmanifest.lua
-      - ./resources/[esx]/esx_ambulancejob/fxmanifest.lua
-      - ./resources/[esx]/esx_policejob/fxmanifest.lua
-    search: "'skinchanger',"
-    replace: "-- 'skinchanger', (sustituido por illenium-appearance)"
-
-  - action: replace_string
-    mode: literal
-    file:
-      - ./resources/[core]/esx_multicharacter/fxmanifest.lua
-      - ./resources/[esx]/esx_ambulancejob/fxmanifest.lua
-      - ./resources/[esx]/esx_policejob/fxmanifest.lua
-    search: "'skinchanger'"
-    replace: "-- 'skinchanger' (sustituido por illenium-appearance)"
+    file: ./resources/[esx]/esx_policejob/fxmanifest.lua
+    search: "'esx_billing',"
+    replace: ""
 
   # ---------------------------------------------------------------------------
-  # 8. Importar SQL base (sin forzar nombre de BD, usa la de txAdmin)
+  # 8. Importar SQL base (reemplazar `es_extended` hardcodeado por {{dbName}})
   # ---------------------------------------------------------------------------
+  - action: replace_string
+    file: ./resources/[core]/es_extended/es_extended.sql
+    search: "`es_extended`"
+    replace: "`{{dbName}}`"
+
   - action: query_database
     file: ./resources/[core]/es_extended/es_extended.sql
 
