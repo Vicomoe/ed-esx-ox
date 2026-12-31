@@ -1,0 +1,223 @@
+$engine: 3
+$onesync: on
+name: ED ESX Legacy + Overextended
+description: Base limpia de ESX Legacy con suite Overextended (oxmysql, ox_lib, ox_target, ox_inventory), illenium-appearance, pma-voice y cd_easytime. Sin skinchanger, esx_skin ni menús legacy. Compatible con Windows y Linux.
+author: Eric Development
+version: 1.0.0
+
+tasks:
+  # ---------------------------------------------------------------------------
+  # 1. Base de datos (primero, por ser el paso más propenso a fallar)
+  # ---------------------------------------------------------------------------
+  - action: connect_database
+
+  # ---------------------------------------------------------------------------
+  # 2. Recursos base de FiveM (cfx-server-data)
+  # ---------------------------------------------------------------------------
+  - action: download_github
+    src: https://github.com/citizenfx/cfx-server-data
+    ref: master
+    subpath: resources
+    dest: ./resources
+
+  # Eliminar el chat antiguo (se usa resources_useSystemChat true)
+  - action: remove_path
+    path: ./resources/[gameplay]/chat
+
+  # ---------------------------------------------------------------------------
+  # 3. Suite Overextended (releases compilados listos para Windows y Linux)
+  # ---------------------------------------------------------------------------
+  - action: download_file
+    url: https://github.com/overextended/oxmysql/releases/latest/download/oxmysql.zip
+    path: ./tmp/oxmysql.zip
+  - action: unzip
+    src: ./tmp/oxmysql.zip
+    dest: ./resources/[ox]
+
+  - action: download_file
+    url: https://github.com/overextended/ox_lib/releases/latest/download/ox_lib.zip
+    path: ./tmp/ox_lib.zip
+  - action: unzip
+    src: ./tmp/ox_lib.zip
+    dest: ./resources/[ox]
+
+  - action: download_file
+    url: https://github.com/overextended/ox_target/releases/latest/download/ox_target.zip
+    path: ./tmp/ox_target.zip
+  - action: unzip
+    src: ./tmp/ox_target.zip
+    dest: ./resources/[ox]
+
+  - action: download_file
+    url: https://github.com/overextended/ox_inventory/releases/latest/download/ox_inventory.zip
+    path: ./tmp/ox_inventory.zip
+  - action: unzip
+    src: ./tmp/ox_inventory.zip
+    dest: ./resources/[ox]
+
+  # ---------------------------------------------------------------------------
+  # 4. Apariencia, voz y clima
+  # ---------------------------------------------------------------------------
+  - action: download_file
+    url: https://github.com/iLLeniumStudios/illenium-appearance/releases/latest/download/illenium-appearance.zip
+    path: ./tmp/illenium-appearance.zip
+  - action: unzip
+    src: ./tmp/illenium-appearance.zip
+    dest: ./resources/[standalone]
+
+  - action: download_github
+    src: https://github.com/AvarianKnight/pma-voice
+    ref: main
+    dest: ./resources/[standalone]/pma-voice
+
+  - action: download_github
+    src: https://github.com/dsheedes/cd_easytime
+    ref: main
+    dest: ./resources/[standalone]/cd_easytime
+
+  # ---------------------------------------------------------------------------
+  # 5. ESX Legacy Core (solo lo necesario, sin menús legacy ni skin antiguo)
+  # ---------------------------------------------------------------------------
+  - action: download_github
+    src: https://github.com/esx-framework/esx_core
+    ref: main
+    subpath: "[core]/es_extended"
+    dest: ./resources/[core]/es_extended
+
+  - action: download_github
+    src: https://github.com/esx-framework/esx_core
+    ref: main
+    subpath: "[core]/esx_identity"
+    dest: ./resources/[core]/esx_identity
+
+  - action: download_github
+    src: https://github.com/esx-framework/esx_core
+    ref: main
+    subpath: "[core]/esx_multicharacter"
+    dest: ./resources/[core]/esx_multicharacter
+
+  # Pausa breve recomendada por txAdmin para evitar rate-limit de GitHub
+  - action: waste_time
+    seconds: 10
+
+  # ---------------------------------------------------------------------------
+  # 6. Addons ESX seleccionados
+  # ---------------------------------------------------------------------------
+  - action: download_github
+    src: https://github.com/esx-framework/ESX-Legacy-Addons
+    ref: main
+    subpath: "[esx_addons]/esx_status"
+    dest: ./resources/[esx]/esx_status
+
+  - action: download_github
+    src: https://github.com/esx-framework/ESX-Legacy-Addons
+    ref: main
+    subpath: "[esx_addons]/esx_basicneeds"
+    dest: ./resources/[esx]/esx_basicneeds
+
+  - action: download_github
+    src: https://github.com/esx-framework/ESX-Legacy-Addons
+    ref: main
+    subpath: "[esx_addons]/esx_ambulancejob"
+    dest: ./resources/[esx]/esx_ambulancejob
+
+  - action: download_github
+    src: https://github.com/esx-framework/ESX-Legacy-Addons
+    ref: main
+    subpath: "[esx_addons]/esx_policejob"
+    dest: ./resources/[esx]/esx_policejob
+
+  # ---------------------------------------------------------------------------
+  # 7. Limpiar dependencias de esx_skin / skinchanger en fxmanifest.lua
+  #    (al usar illenium-appearance en su lugar)
+  # ---------------------------------------------------------------------------
+  - action: replace_string
+    mode: literal
+    file:
+      - ./resources/[core]/esx_multicharacter/fxmanifest.lua
+      - ./resources/[esx]/esx_ambulancejob/fxmanifest.lua
+      - ./resources/[esx]/esx_policejob/fxmanifest.lua
+    search: "'esx_skin',"
+    replace: "-- 'esx_skin', (sustituido por illenium-appearance)"
+
+  - action: replace_string
+    mode: literal
+    file:
+      - ./resources/[core]/esx_multicharacter/fxmanifest.lua
+      - ./resources/[esx]/esx_ambulancejob/fxmanifest.lua
+      - ./resources/[esx]/esx_policejob/fxmanifest.lua
+    search: "'esx_skin'"
+    replace: "-- 'esx_skin' (sustituido por illenium-appearance)"
+
+  - action: replace_string
+    mode: literal
+    file:
+      - ./resources/[core]/esx_multicharacter/fxmanifest.lua
+      - ./resources/[esx]/esx_ambulancejob/fxmanifest.lua
+      - ./resources/[esx]/esx_policejob/fxmanifest.lua
+    search: "'skinchanger',"
+    replace: "-- 'skinchanger', (sustituido por illenium-appearance)"
+
+  - action: replace_string
+    mode: literal
+    file:
+      - ./resources/[core]/esx_multicharacter/fxmanifest.lua
+      - ./resources/[esx]/esx_ambulancejob/fxmanifest.lua
+      - ./resources/[esx]/esx_policejob/fxmanifest.lua
+    search: "'skinchanger'"
+    replace: "-- 'skinchanger' (sustituido por illenium-appearance)"
+
+  # ---------------------------------------------------------------------------
+  # 8. Importar SQL base (sin forzar nombre de BD, usa la de txAdmin)
+  # ---------------------------------------------------------------------------
+  - action: query_database
+    file: ./resources/[core]/es_extended/es_extended.sql
+
+  - action: query_database
+    file: ./resources/[core]/esx_identity/esx_identity.sql
+
+  - action: query_database
+    file: ./resources/[esx]/esx_status/esx_status.sql
+
+  - action: query_database
+    file: ./resources/[esx]/esx_ambulancejob/esx_ambulancejob.sql
+
+  - action: query_database
+    file: ./resources/[esx]/esx_policejob/esx_policejob.sql
+
+  # Tablas SQL de illenium-appearance
+  - action: query_database
+    file: ./resources/[standalone]/illenium-appearance/sql/playerskins.sql
+
+  - action: query_database
+    file: ./resources/[standalone]/illenium-appearance/sql/player_outfits.sql
+
+  - action: query_database
+    file: ./resources/[standalone]/illenium-appearance/sql/player_outfit_codes.sql
+
+  - action: query_database
+    file: ./resources/[standalone]/illenium-appearance/sql/management_outfits.sql
+
+  # Jobs y rangos en español (editable en sql/ed_jobs_es.sql)
+  - action: download_file
+    url: https://raw.githubusercontent.com/Vicomoe/ed-esx-ox/main/sql/ed_jobs_es.sql
+    path: ./tmp/ed_jobs_es.sql
+
+  - action: query_database
+    file: ./tmp/ed_jobs_es.sql
+
+  # ---------------------------------------------------------------------------
+  # 9. Descargar server.cfg desde tu repositorio público en GitHub
+  #    IMPORTANTE: reemplaza Vicomoe por tu usuario real de GitHub
+  # ---------------------------------------------------------------------------
+  - action: download_file
+    url: https://raw.githubusercontent.com/Vicomoe/ed-esx-ox/main/server.cfg
+    path: ./server.cfg
+
+  # Crear carpeta vacía para recursos propios
+  - action: ensure_dir
+    path: ./resources/[custom]
+
+  # Limpiar temporales
+  - action: remove_path
+    path: ./tmp
