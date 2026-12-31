@@ -20,9 +20,12 @@ tasks:
     subpath: resources
     dest: ./resources
 
-  # Eliminar el chat antiguo (se usa resources_useSystemChat true)
+  # Eliminar el chat antiguo y basic-gamemode (conflicto con ESX)
   - action: remove_path
     path: ./resources/[gameplay]/chat
+
+  - action: remove_path
+    path: ./resources/[gamemodes]/basic-gamemode
 
   # ---------------------------------------------------------------------------
   # 3. Suite Overextended (releases compilados listos para Windows y Linux)
@@ -78,6 +81,12 @@ tasks:
   # ---------------------------------------------------------------------------
   # 5. ESX Legacy Core (solo lo necesario, sin menús legacy ni skin antiguo)
   # ---------------------------------------------------------------------------
+  - action: download_github
+    src: https://github.com/esx-framework/esx_core
+    ref: main
+    subpath: "[core]/cron"
+    dest: ./resources/[core]/cron
+
   - action: download_github
     src: https://github.com/esx-framework/esx_core
     ref: main
