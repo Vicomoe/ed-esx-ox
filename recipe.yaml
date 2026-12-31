@@ -220,6 +220,17 @@ tasks:
     search: "'esx_billing',"
     replace: ""
 
+  # Traducciones faltantes en español (es_extended y lsrp_vehicleshop)
+  - action: replace_string
+    mode: literal
+    file: ./resources/[core]/es_extended/locales/es.lua
+    search: '["tint_metallic_red_yellow"] = "Rojo y amarillo metálico",'
+    replace: "[\"tint_metallic_red_yellow\"] = \"Rojo y amarillo metálico\",\n    [\"command_refreshitems\"] = \"Recargar todos los ítems desde la base de datos.\",\n    [\"command_refreshitems_success\"] = \"Se han recargado %d ítems correctamente.\","
+
+  - action: download_file
+    url: https://raw.githubusercontent.com/Vicomoe/ed-esx-ox/main/locales/lsrp_vehicleshop/es.json
+    path: ./resources/[esx]/lsrp_vehicleshop/locales/es.json
+
   # ---------------------------------------------------------------------------
   # 8. Importar SQL base (reemplazar `es_extended` hardcodeado por {{dbName}})
   # ---------------------------------------------------------------------------
