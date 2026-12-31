@@ -106,6 +106,30 @@ tasks:
   - action: download_github
     src: https://github.com/esx-framework/ESX-Legacy-Addons
     ref: main
+    subpath: "[esx_addons]/esx_addonaccount"
+    dest: ./resources/[esx]/esx_addonaccount
+
+  - action: download_github
+    src: https://github.com/esx-framework/ESX-Legacy-Addons
+    ref: main
+    subpath: "[esx_addons]/esx_addoninventory"
+    dest: ./resources/[esx]/esx_addoninventory
+
+  - action: download_github
+    src: https://github.com/esx-framework/ESX-Legacy-Addons
+    ref: main
+    subpath: "[esx_addons]/esx_datastore"
+    dest: ./resources/[esx]/esx_datastore
+
+  - action: download_github
+    src: https://github.com/esx-framework/ESX-Legacy-Addons
+    ref: main
+    subpath: "[esx_addons]/esx_society"
+    dest: ./resources/[esx]/esx_society
+
+  - action: download_github
+    src: https://github.com/esx-framework/ESX-Legacy-Addons
+    ref: main
     subpath: "[esx_addons]/esx_status"
     dest: ./resources/[esx]/esx_status
 
@@ -175,6 +199,18 @@ tasks:
 
   - action: query_database
     file: ./resources/[core]/esx_identity/esx_identity.sql
+
+  - action: query_database
+    file: ./resources/[esx]/esx_addonaccount/esx_addonaccount.sql
+
+  - action: query_database
+    file: ./resources/[esx]/esx_addoninventory/esx_addoninventory.sql
+
+  - action: query_database
+    file: ./resources/[esx]/esx_datastore/esx_datastore.sql
+
+  - action: query_database
+    file: ./resources/[esx]/esx_society/esx_society.sql
 
   - action: query_database
     file: ./resources/[esx]/esx_status/esx_status.sql
