@@ -91,6 +91,11 @@ tasks:
     ref: main
     dest: ./resources/[standalone]/cd_easytime
 
+  - action: download_github
+    src: https://github.com/Bebicek/bd_loadingscreen
+    ref: main
+    dest: ./resources/[standalone]/bd_loadingscreen
+
   # ---------------------------------------------------------------------------
   # 5. ESX Legacy Core (solo lo necesario, sin menús legacy ni skin antiguo)
   # ---------------------------------------------------------------------------
@@ -273,6 +278,13 @@ tasks:
 
   - action: query_database
     file: ./tmp/ed_owned_vehicles.sql
+
+  - action: download_file
+    url: https://raw.githubusercontent.com/Vicomoe/ed-esx-ox/main/sql/ed_esx_compat.sql
+    path: ./tmp/ed_esx_compat.sql
+
+  - action: query_database
+    file: ./tmp/ed_esx_compat.sql
 
   - action: query_database
     file: ./resources/[esx]/esx_ambulancejob/esx_ambulancejob.sql
